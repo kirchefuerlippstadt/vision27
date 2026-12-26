@@ -294,14 +294,16 @@ $("zeiten").innerHTML=JAHR.map(([a,b,z,t],i)=>`<li>${a<=heute&&heute<=b?"<em>Lä
 pt=(w,r)=>{const x=w*Math.PI/180;return `${(130+r*Math.sin(x)).toFixed(1)} ${(130-r*Math.cos(x)).toFixed(1)}`},
 xy=(w,r)=>{const [x,y]=pt(w,r).split(" ");return `x="${x}" y="${y}"`},
 w=heute<"2027-01-01"?0:heute>"2027-12-31"?359.9:grad(heute),lauf=JAHR.find(e=>e[0]<=heute&&heute<=e[1]),
-lage=heute<"2027-01-01"?"startet bald":lauf?lauf[4]:heute<JAHR[0][0]?"Jahresstart":heute>JAHR[3][1]?"Jahresende":"Pause",
+lage=heute<"2027-01-01"?"startet bald":lauf?lauf[4]:heute<JAHR[0][0]?"Jahresstart":heute>JAHR[3][1]?"Jahresende":"Neue Gruppen entstehen",
+zeilen=lage.startsWith("Neue")?["Neue Gruppen","entstehen"]:[lage],
+mitte=`<text class="gross" x="130" y="${zeilen[1]?113:120}">2027</text>`+zeilen.map((l,i)=>`<text class="lage" x="130" y="${(zeilen[1]?142:149)+i*17}">${l}</text>`).join(""),
 an=new Set(JAHR.slice(1).flatMap(([a,b])=>{const v=+a.slice(5,7),n=+b.slice(5,7);return Array.from({length:n-v+1},(_,i)=>v+i)}));
 $("ring").setAttribute("aria-label",`Jahreskreis 2027. ${JAHR.map(e=>e[3]+": "+e[2]).join(". ")}. Heute: ${lage}`);
 $("ring").innerHTML='<circle class="spur" cx="130" cy="130" r="84"/>'+JAHR.map(([a,b],i)=>`<path class="bogen${i?"":" gebet"}" style="--i:${i}" pathLength="1" d="M${pt(grad(a),84)}A84 84 0 0 1 ${pt(grad(b,1),84)}"/>`).join("")
 +`<path class="teiler" d="${Array.from({length:12},(_,i)=>`M${pt(i*30,69)}L${pt(i*30,99)}`).join("")}"/>`
 +JAHR.slice(1).map(([a,b],i)=>{let m=[75,195,315][i];if(Math.abs(m-w)<15)m-=30;return `<text class="nr" ${xy(m,84)}>${i+1}</text>`}).join("")
 +["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"].map((m,i)=>`<text${an.has(i+1)?' class="an"':""} ${xy(i*30+15,115)}>${m}</text>`).join("")
-+`<text class="gross" x="130" y="120">2027</text><text class="lage" x="130" y="149">${lage}</text><g class="zeiger" style="--w:${w.toFixed(1)}deg"><circle class="welle" cx="130" cy="46" r="8"/><circle class="heute" cx="130" cy="46" r="10"/></g>`}
++`${mitte}<g class="zeiger" style="--w:${w.toFixed(1)}deg"><circle class="welle" cx="130" cy="46" r="8"/><circle class="heute" cx="130" cy="46" r="10"/></g>`}
 
 // Aufklappen
 const rows=[...document.querySelectorAll(".row")];
