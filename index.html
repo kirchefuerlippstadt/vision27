@@ -166,7 +166,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}footer 
 
 /* Leiste unten: Form und Kreis zeichnet das Skript */
 #nav{position:fixed;z-index:9;left:0;right:0;bottom:0;margin:0 auto;height:calc(108px + var(--sb));pointer-events:none}
-#nav>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 -3px 12px var(--sch))}
+#nav>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sch{fill:none;stroke:var(--sch);stroke-opacity:.1;stroke-linejoin:round}
 #nav ul{position:absolute;left:22px;right:22px;top:34px;height:74px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #nav a{--t:0;pointer-events:auto;height:100%;display:block;position:relative;text-align:center;text-decoration:none;border-radius:18px;color:color-mix(in srgb,var(--an) calc(var(--t)*100%),var(--aus))}
 #nav a:focus-visible{outline-offset:-4px}
@@ -249,7 +250,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 
 <footer><div class="in"><a href="https://kirchefuerlippstadt.de" target="_blank" rel="noopener">Webseite</a><a href="https://instagram.com/kirchefuerlippstadt" target="_blank" rel="noopener">Instagram</a><a href="https://steps.kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a></div></footer>
 
-<nav id="nav" aria-label="Hauptnavigation"><svg aria-hidden="true"><path id="shape" fill="var(--leiste)" stroke="var(--rand)"/><circle id="ball" r="30" fill="var(--leiste)" stroke="var(--rand)"/></svg>
+<nav id="nav" aria-label="Hauptnavigation"><svg aria-hidden="true"><g id="sch" transform="translate(0 -2)"><g stroke-width="5"><use href="#shape"/><use href="#ball"/></g><g stroke-width="10"><use href="#shape"/><use href="#ball"/></g><g stroke-width="16"><use href="#shape"/><use href="#ball"/></g><g stroke-width="22"><use href="#shape"/><use href="#ball"/></g><g stroke-width="29"><use href="#shape"/><use href="#ball"/></g><g stroke-width="36"><use href="#shape"/><use href="#ball"/></g></g><g fill="var(--leiste)" stroke="var(--rand)"><path id="shape"/><circle id="ball" r="30"/></g></svg>
 <ul><li><a href="#vision"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v10h12V10M10 20v-6h4v6"/></svg><span>Vision</span></a></li>
 <li><a href="#stand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>Stand</span></a></li>
 <li><a href="#mitmachen"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" style="stroke-width:2.6"><use href="#i5"/></svg><span>Mitmachen</span></a></li></ul></nav>
