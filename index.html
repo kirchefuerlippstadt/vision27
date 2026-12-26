@@ -68,7 +68,7 @@ h1{font-size:clamp(38px,6vw,60px)}
 .say h1{font-size:clamp(44px,11.5vw,92px);line-height:1;margin-left:-.03em}
 .house{display:block;width:100%;height:auto;overflow:visible;margin:0 auto}
 .house text{font-family:"Playfair Display",Georgia,serif;font-weight:700}
-.house a{cursor:pointer}.house a>g{transition:transform .42s var(--ease)}.house a:hover>g{transform:translateY(-5px)}
+#tuer{transform-origin:286px 420px}.house a{cursor:pointer}.house a>g{transition:transform .42s var(--ease)}.house a:hover>g{transform:translateY(-5px)}
 .ground{position:relative;padding:10px 0 34px}
 .vers{max-width:760px;margin:0 auto;padding:12px 0 24px}
 .vers blockquote{margin:0;font:italic 400 15px/1.65 Poppins,sans-serif;color:var(--soft);text-wrap:pretty}
@@ -207,7 +207,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
     <svg class="house" viewBox="90 14 460 480" role="group" aria-label="Haus der Vision">
       <g stroke-width="12" stroke-linejoin="round">
       <a href="#vision" data-row="1" aria-label="Dach: unsere Ziele"><g><path d="M320 196H96L320 22l224 174z" fill="#8D5637" stroke="#8D5637"/><text x="320" y="166" font-size="35" text-anchor="middle" fill="#f9f7f6" stroke="none">Unsere Ziele</text></g></a>
-      <a href="#vision" data-row="2" aria-label="Wände: unser Weg"><g><path d="M320 414H142V220h356v194z" fill="var(--wall)" stroke="var(--wall)"/><text x="320" y="268" font-size="35" text-anchor="middle" fill="var(--wt)" stroke="none">Unser Weg</text><path d="M286 420V330a34 34 0 0 1 68 0v90z" fill="var(--door)"/><circle cx="338" cy="372" r="4.500" fill="#BA8B68"/><path d="M182 312h54v54h-54zM404 312h54v54h-54z" fill="#BA8B68"/></g></a>
+      <a href="#vision" data-row="2" aria-label="Wände: unser Weg"><g><path d="M320 414H142V220h356v194z" fill="var(--wall)" stroke="var(--wall)"/><text x="320" y="268" font-size="35" text-anchor="middle" fill="var(--wt)" stroke="none">Unser Weg</text><path d="M287 420V330a33 33 0 0 1 66 0v90z" fill="#E3B98C" id="licht" opacity="0"/><g id="tuer"><path d="M286 420V330a34 34 0 0 1 68 0v90z" fill="var(--door)"/><circle cx="338" cy="372" r="4.500" fill="#BA8B68"/></g><path d="M182 312h54v54h-54zM404 312h54v54h-54z" fill="#BA8B68"/></g></a>
       <a href="#vision" data-row="3" aria-label="Fundament: unser Gebet"><g><path d="M320 486H96v-48h448v48z" fill="#BA8B68" stroke="#BA8B68"/><text x="320" y="474" font-size="35" text-anchor="middle" fill="#1d211e" stroke="none">Unser Gebet</text></g></a>
       </g>
     </svg>
@@ -338,8 +338,13 @@ function hin(i,sofort){ziel=mitten[i];if(sofort||x===null||ruhig.matches){cancel
 // Titel, dann Fundament (Gebet), Wände (Weg) und Dach (Ziele) gleiten nacheinander von oben an ihren Platz
 let bau=[];
 function baue(erst){bau.forEach(a=>a.cancel());bau=[];if(ruhig.matches)return;
- const meine=bau=[$("h-v"),...[3,2,1].map(n=>document.querySelector(`.house [data-row="${n}"] g`))].map((el,i)=>{const a=el.animate([{opacity:0,transform:`translateY(${i?-36:-18}px)`},{opacity:1,transform:"none"}],{delay:i?130+i*420:80,duration:950,easing:"cubic-bezier(.3,.5,.3,1)",fill:"backwards"});a.pause();return a}),
+ const meine=bau=[$("h-v"),...[3,2,1].map(n=>document.querySelector(`.house [data-row="${n}"] g`))].map((el,i)=>{const a=el.animate([{opacity:0,transform:`translateY(${i?-36:-18}px)`},{opacity:1,transform:"none"}],{delay:i?90+i*310:60,duration:780,easing:"cubic-bezier(.3,.5,.3,1)",fill:"backwards"});a.pause();return a}),
+ // Zum Schluss geht die Tür einmal ein Stück auf und wieder zu, dahinter ist warmes Licht
+ zeit={delay:1760,duration:1900},auf=(el,kf)=>{const a=el.animate(kf,zeit);a.pause();meine.push(a)},
  los=()=>{if(bau===meine)meine.forEach(a=>a.play())};
+ const E1="cubic-bezier(.4,0,.2,1)";
+ auf($("tuer"),[{transform:"scaleX(1)",easing:E1},{transform:"scaleX(.58)",offset:.4,easing:"linear"},{transform:"scaleX(.58)",offset:.56,easing:E1},{transform:"scaleX(1)"}]);
+ auf($("licht"),[{opacity:1},{opacity:1}]);
  if(!erst)return los();
  // Beim Öffnen erst starten, wenn Seite und Schrift geladen und wirklich sichtbar sind, spätestens nach 2,5 Sekunden
  const sichtbar=()=>document.hidden?document.addEventListener("visibilitychange",sichtbar,{once:true}):requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(los,250)));
