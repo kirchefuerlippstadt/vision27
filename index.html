@@ -206,9 +206,9 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
     <div class="say"><h1 id="h-v">Raum für Jesus</h1></div>
     <svg class="house" viewBox="90 14 460 480" role="group" aria-label="Haus der Vision">
       <g stroke-width="12" stroke-linejoin="round">
-      <a href="#vision" data-row="1" aria-label="Dach: unsere Ziele"><g><path d="M320 22 96 196h448z" fill="#8D5637" stroke="#8D5637"/><text x="320" y="166" font-size="35" text-anchor="middle" fill="#f9f7f6" stroke="none">Unsere Ziele</text></g></a>
-      <a href="#vision" data-row="2" aria-label="Wände: unser Weg"><g><path d="M142 220h356v194H142z" fill="var(--wall)" stroke="var(--wall)"/><text x="320" y="268" font-size="35" text-anchor="middle" fill="var(--wt)" stroke="none">Unser Weg</text><path d="M286 420V330a34 34 0 0 1 68 0v90z" fill="var(--door)"/><circle cx="338" cy="372" r="4.500" fill="#BA8B68"/><path d="M182 312h54v54h-54zM404 312h54v54h-54z" fill="#BA8B68"/></g></a>
-      <a href="#vision" data-row="3" aria-label="Fundament: unser Gebet"><g><path d="M96 438h448v48H96z" fill="#BA8B68" stroke="#BA8B68"/><text x="320" y="474" font-size="35" text-anchor="middle" fill="#1d211e" stroke="none">Unser Gebet</text></g></a>
+      <a href="#vision" data-row="1" aria-label="Dach: unsere Ziele"><g><path d="M320 196H96L320 22l224 174z" fill="#8D5637" stroke="#8D5637"/><text x="320" y="166" font-size="35" text-anchor="middle" fill="#f9f7f6" stroke="none">Unsere Ziele</text></g></a>
+      <a href="#vision" data-row="2" aria-label="Wände: unser Weg"><g><path d="M320 414H142V220h356v194z" fill="var(--wall)" stroke="var(--wall)"/><text x="320" y="268" font-size="35" text-anchor="middle" fill="var(--wt)" stroke="none">Unser Weg</text><path d="M286 420V330a34 34 0 0 1 68 0v90z" fill="var(--door)"/><circle cx="338" cy="372" r="4.500" fill="#BA8B68"/><path d="M182 312h54v54h-54zM404 312h54v54h-54z" fill="#BA8B68"/></g></a>
+      <a href="#vision" data-row="3" aria-label="Fundament: unser Gebet"><g><path d="M320 486H96v-48h448v48z" fill="#BA8B68" stroke="#BA8B68"/><text x="320" y="474" font-size="35" text-anchor="middle" fill="#1d211e" stroke="none">Unser Gebet</text></g></a>
       </g>
     </svg>
   </div>
@@ -335,12 +335,23 @@ function lauf(z){let d=Math.min(.05,(z-letzt)/1000);letzt=z;while(d>0){const s=M
  if(Math.abs(ziel-x)<.2&&Math.abs(v)<4){x=ziel;v=0;raf=0;zeichne();return}zeichne();raf=requestAnimationFrame(lauf)}
 function hin(i,sofort){ziel=mitten[i];if(sofort||x===null||ruhig.matches){cancelAnimationFrame(raf);raf=0;x=ziel;v=0;zeichne()}else if(!raf){letzt=performance.now();raf=requestAnimationFrame(lauf)}}
 
+// Titel, dann Fundament (Gebet), Wände (Weg) und Dach (Ziele) gleiten nacheinander von oben an ihren Platz
+let bau=[];
+function baue(erst){bau.forEach(a=>a.cancel());bau=[];if(ruhig.matches)return;
+ const meine=bau=[$("h-v"),...[3,2,1].map(n=>document.querySelector(`.house [data-row="${n}"] g`))].map((el,i)=>{const a=el.animate([{opacity:0,transform:`translateY(${i?-36:-18}px)`},{opacity:1,transform:"none"}],{delay:i?130+i*420:80,duration:950,easing:"cubic-bezier(.3,.5,.3,1)",fill:"backwards"});a.pause();return a}),
+ los=()=>{if(bau===meine)meine.forEach(a=>a.play())};
+ if(!erst)return los();
+ // Beim Öffnen erst starten, wenn Seite und Schrift geladen und wirklich sichtbar sind, spätestens nach 2,5 Sekunden
+ const sichtbar=()=>document.hidden?document.addEventListener("visibilitychange",sichtbar,{once:true}):requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(los,250)));
+ Promise.race([Promise.all([document.fonts.ready,new Promise(r=>document.readyState==="complete"?r():addEventListener("load",r,{once:true}))]),new Promise(r=>setTimeout(r,2500))]).then(sichtbar)}
+
 // Reiter wechseln
 const TABS=["vision","stand","mitmachen"];let akt=-1;
 function zeige(){const h=location.hash.slice(1),i=Math.max(0,TABS.indexOf(h==="spenden"?"mitmachen":h));
  if(i!==akt){const vor=akt;akt=i;document.body.dataset.tab=TABS[i];
   TABS.forEach((t,j)=>{$("t-"+t).hidden=j!==i;j===i?links[j].setAttribute("aria-current","page"):links[j].removeAttribute("aria-current")});
-  if(vor>=0){scrollTo({top:0,behavior:"instant"});hin(i);if(!ruhig.matches)$("t-"+TABS[i]).animate([{opacity:0,transform:`translateX(${i>vor?48:-48}px)`},{opacity:1,transform:"none"}],{duration:480,easing:EASE})}}
+  if(vor>=0){scrollTo({top:0,behavior:"instant"});hin(i);if(!ruhig.matches)$("t-"+TABS[i]).animate([{opacity:0,transform:`translateX(${i>vor?48:-48}px)`},{opacity:1,transform:"none"}],{duration:480,easing:EASE})}
+  if(!i)baue(vor<0)}
  if(h==="spenden")auf("spenden",document.querySelector('[data-dlg=spenden]'))}
 const mass=()=>{W=nav.clientWidth;const b=(W-44)/3;mitten=[0,1,2].map(i=>22+b*(i+.5));hin(Math.max(0,akt),true)};
 
