@@ -136,7 +136,7 @@ h1{font-size:clamp(38px,6vw,60px)}
 /* Mitmachen */
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .way{background:var(--ka);color:var(--kt);border:0;border-radius:22px;padding:22px 20px;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:center;text-align:left;text-decoration:none;cursor:pointer;transition:transform .42s var(--ease);width:100%}
-.way:hover{transform:translateY(-3px)}
+.breit{grid-column:1/-1}.way:hover{transform:translateY(-3px)}
 .way .o{width:56px;height:56px;border-radius:50%;background:var(--dg);display:grid;place-items:center;color:var(--cr)}.way .o svg{width:30px;height:30px}
 .way b{display:block;font:700 22px/1.2 "Playfair Display",Georgia,serif}.way span span{display:block;margin-top:4px;font-size:15px;line-height:1.45}
 .way>svg{width:20px;height:20px}
@@ -159,6 +159,7 @@ dialog::backdrop{background:rgba(20,26,22,.62);animation:fade .42s both}dialog.z
 dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;border-top:1px solid rgba(63,79,68,.24);padding:7px 0}
 dt{font-size:14px;hyphens:auto;overflow-wrap:anywhere;color:#3F4F44}dd{margin:0;font-weight:600;grid-column:1;overflow-wrap:anywhere}
 .cp{grid-column:2;grid-row:1/3;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3F4F44;background:none;color:#2C3930;font-weight:600;font-size:14px;cursor:pointer}
+.brief{background:#fff;border-radius:16px;padding:16px 18px;display:grid;gap:10px;justify-items:start;border:1px solid rgba(63,79,68,.16)}.brief p{overflow-wrap:break-word;min-width:0;max-width:100%}.brief .cp{grid-area:auto}
 .sheet .btn{background:var(--dg);color:var(--cr)}.sheet .btn:hover{background:var(--g)}
 .sheet small{font-size:14px;color:#3F4F44}
 
@@ -194,6 +195,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <symbol id="i4" viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><path d="M8 27v-3a8 8 0 0 1 16 0v3M12 23l3 3 6-6"/></symbol>
 <symbol id="i5" viewBox="0 0 32 32"><path d="M16 27C9 21 5 17 5 12a5.500 5.500 0 0 1 11-1.500A5.500 5.500 0 0 1 27 12c0 5-4 9-11 15z"/></symbol>
 <symbol id="i6" viewBox="0 0 32 32"><path d="M16 4c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-7 1-11z"/></symbol>
+<symbol id="i7" viewBox="0 0 32 32"><circle cx="13" cy="10" r="4"/><path d="M5 26v-2a8 8 0 0 1 16 0v2M25 9v8M21 13h8"/></symbol>
 <symbol id="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
 </svg>
@@ -216,7 +218,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
     <div class="row"><h2><button type="button"><span>Unsere Vision<small>Kirche nach Hause holen</small></span></button></h2><div class="fold"><div><div class="txt">
       <p>Kirche ist mehr als ein Gebäude, in das man sonntags zum Gottesdienst geht. In der Bibel ist Kirche eine Gemeinschaft, die sich „Tag für Tag […] in den Häusern“ trifft.</p>
       <p>Darum geht es 2027 nicht zuerst um eine neue Location. Wir wollen Jesus Raum in unserem Leben geben und unsere Häuser und Wohnungen öffnen, um über den Sonntag hinaus Kirche zuhause zu leben.</p>
-      <p>Aus unseren Räumen an der Cappelstraße sind wir zwar herausgewachsen und halten Ausschau nach einer Location, die wir langfristig nutzen können. Unsere Gottesdienste feiern wir vorübergehend im JUPP, Görresstraße&nbsp;2, 59557&nbsp;Lippstadt.</p>
+      <p>Aus unseren Räumen an der Cappelstraße sind wir zwar herausgewachsen und halten Ausschau nach einer Location, die wir langfristig nutzen können. Unsere Gottesdienste feiern wir vorübergehend im JUPP, Görresstraße&nbsp;2, 59557&nbsp;Lippstadt: sonntags um 11&nbsp;Uhr, Einlass ab 10:45&nbsp;Uhr.</p>
       <p>Aber wichtiger ist uns:</p>
       <p class="kern">Kirche sein, statt nur zur Kirche zu gehen.</p></div></div></div></div>
     <div class="row"><h2><button type="button"><span>Unsere Ziele<small>Was wir 2027 erreichen möchten</small></span></button></h2><div class="fold"><div><ul class="pts">
@@ -244,6 +246,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <section class="tab in" id="t-mitmachen" aria-labelledby="h-m" hidden>
   <div class="head"><h1 id="h-m">Mach mit</h1><p>Such dir aus, womit du anfangen möchtest.</p></div>
   <div class="ways">
+    <button class="way breit" type="button" data-dlg="einladen"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i7"/></svg></span><span><b>Jemanden einladen</b><span>Jeden Monat ein bis zwei Personen</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
     <a class="way" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i3"/></svg></span><span><b>Kleingruppe finden</b><span>Gemeinschaft in deiner Nähe</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
     <a class="way" href="https://teams.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i4"/></svg></span><span><b>Im Team mithelfen</b><span>Café, Technik, Welcome und mehr</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
     <button class="way" type="button" data-dlg="beten"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i6"/></svg></span><span><b>Mitbeten</b><span>Im Alltag und vor dem Gottesdienst</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
@@ -259,6 +262,11 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <li><a href="#stand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>Stand</span></a></li>
 <li><a href="#mitmachen"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" style="stroke-width:2.6"><use href="#i5"/></svg><span>Mitmachen</span></a></li></ul></nav>
 
+<dialog id="d-einladen" aria-labelledby="he"><div class="sheet"><header><h2 id="he">Lade jemanden ein</h2><button class="x" type="button" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+  <p>Bring jemanden mit, der noch nie bei uns im Gottesdienst war.</p>
+  <div class="brief"><p id="brief">Hey! Ich gehe in die Kirche für Lippstadt und würde mich freuen, wenn du mal mitkommst. Wir feiern sonntags um 11 Uhr Gottesdienst, zurzeit im JUPP, Görresstraße 2 in Lippstadt. Einlass ist ab 10:45 Uhr. Hast du Lust? https://kirchefuerlippstadt.de</p><button class="cp" type="button" aria-label="Einladung kopieren">Kopieren</button></div>
+  <a class="btn" id="teilen" href="https://wa.me/" target="_blank" rel="noopener">Per WhatsApp einladen</a>
+  <small>Mach den Text ruhig persönlicher, bevor du ihn abschickst.</small></div></dialog>
 <dialog id="d-beten" aria-labelledby="hb"><div class="sheet"><header><h2 id="hb">Bete mit</h2><button class="x" type="button" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
   <ul class="pts"><li><b>3</b><p><strong>Jeden Tag</strong><span>Bete für drei Menschen, die Jesus noch nicht kennen.</span></p></li>
   <li><b>20</b><p><strong>Jede Woche</strong><span>Komm früher und bete vor dem Gottesdienst 20 Minuten mit.</span></p></li>
@@ -391,6 +399,11 @@ document.querySelectorAll("[data-dlg]").forEach(b=>b.addEventListener("click",()
 document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("cancel",e=>{e.preventDefault();zu(d)});d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".x"))zu(d)})});
 document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{let ok=true;try{await navigator.clipboard.writeText(b.dataset.v)}catch(e){ok=false;const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 b.textContent=ok?"Kopiert":"Markiert";setTimeout(()=>b.textContent="Kopieren",2000)}));
+
+// Einladung: Teilen-Menü des Geräts, sonst WhatsApp
+{const t=$("brief").textContent,b=$("teilen");$("brief").nextElementSibling.dataset.v=t;b.href="https://wa.me/?text="+encodeURIComponent(t);
+let menue=!!navigator.share;if(menue)b.textContent="Einladung teilen";
+b.addEventListener("click",e=>{if(!menue)return;e.preventDefault();navigator.share({text:t}).catch(f=>{if(f.name!=="AbortError"){menue=false;b.textContent="Per WhatsApp einladen"}})})}
 
 // QR-Code auf dem Handy ein- und ausblenden
 document.querySelector(".qrauf").addEventListener("click",e=>{const b=e.currentTarget,an=$("qrbox").classList.toggle("auf");b.setAttribute("aria-expanded",an);b.textContent=an?"QR-Code ausblenden":"QR-Code anzeigen";
