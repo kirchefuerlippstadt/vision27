@@ -111,6 +111,8 @@ h1{font-size:clamp(38px,6vw,60px)}
 .marks span:last-child{transform:translateX(-100%);text-align:right}
 .marks b{display:block;font-weight:600;font-size:15px}
 .goal p{font-size:15px;margin-top:10px}
+.tu{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 44px);margin:16px -22px -20px;padding:14px 22px 16px;border:0;border-top:1px solid rgba(249,247,246,.3);border-radius:0 0 22px 22px;background:none;color:var(--cr);font:600 17px/1.35 Poppins,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.tu span span{display:block;font-weight:400;font-size:14px}.tu svg{flex:none;width:20px;height:20px;transition:transform .42s var(--ease)}.tu:hover svg{transform:translateX(4px)}.tu:focus-visible{outline-offset:-4px;outline-color:var(--cr)}
 .upd{font-size:14px;color:var(--soft);margin-top:12px}
 .plan{margin-top:40px;display:grid;gap:20px}.plan h2{font-size:30px}
 .jahr{display:grid;gap:26px 56px;justify-items:center;align-items:center}
@@ -199,6 +201,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <symbol id="i6" viewBox="0 0 32 32"><path d="M16 4c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-7 1-11z"/></symbol>
 <symbol id="i7" viewBox="0 0 32 32"><circle cx="13" cy="10" r="4"/><path d="M5 26v-2a8 8 0 0 1 16 0v2M25 9v8M21 13h8"/></symbol>
 <symbol id="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="raus" viewBox="0 0 24 24"><path d="M7 17 17 7M8.500 7H17v8.500"/></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
 </svg>
 
@@ -249,8 +252,8 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
   <div class="head"><h1 id="h-m">Mach mit</h1><p>Dein Beitrag zur Vision 2027</p></div>
   <div class="ways">
     <button class="way breit" type="button" data-dlg="einladen"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i7"/></svg></span><span><b>Jemanden einladen</b><span>Jeden Monat 2–3 Personen</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
-    <a class="way" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i3"/></svg></span><span><b>Kleingruppe finden</b><span>Gemeinschaft in deiner Nähe</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
-    <a class="way" href="https://teams.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i4"/></svg></span><span><b>Im Team mithelfen</b><span>Café, Technik, Welcome und mehr</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="way" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i3"/></svg></span><span><b>Kleingruppe finden</b><span>Gemeinschaft in deiner Nähe</span></span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>
+    <a class="way" href="https://teams.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i4"/></svg></span><span><b>Im Team mithelfen</b><span>Café, Technik, Welcome und mehr</span></span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>
     <button class="way" type="button" data-dlg="beten"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i6"/></svg></span><span><b>Mitbeten</b><span>Im Alltag und vor dem Gottesdienst</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
     <button class="way" type="button" data-dlg="spenden"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i5"/></svg></span><span><b>Spenden</b><span>Überweisung, QR-Code oder PayPal</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
   </div>
@@ -293,7 +296,7 @@ https://besuch.kirchefuerlippstadt.de</p><button class="cp" type="button" aria-l
 // null = noch keine Zahl. datum = Tag der letzten Zählung, z. B. "2027-02-28"
 const STAND={datum:"",erstbesucher:null,kleingruppen:null,dinnerGaeste:null,team:null};
 // ───────────────────────────────────────────────────
-const ZIELE=[["Erstbesucher seit Januar","erstbesucher",[["Apr",65],["Aug",120],["Dez",200]]],["Personen in Kleingruppen","kleingruppen",[["Apr",50],["Aug",70],["Dez",100]]]];
+const ZIELE=[["Erstbesucher seit Januar","erstbesucher",[["Apr",65],["Aug",120],["Dez",200]],`<button class="tu" type="button" data-dlg="einladen"><span><span>Bring dich ein</span>Jemanden einladen</span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>`],["Personen in Kleingruppen","kleingruppen",[["Apr",50],["Aug",70],["Dez",100]],`<a class="tu" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span><span>Bring dich ein</span>Kleingruppe finden</span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>`]];
 // Beginn, Ende, Zeitraum, Titel, kurz für die Kreismitte
 const JAHR=[["2027-01-11","2027-01-31","11. bis 31. Januar","21 Tage Gebet und Fasten","Gebet und Fasten"],
 ["2027-02-01","2027-04-30","Februar bis April","1. Trimester","1. Trimester"],
@@ -305,8 +308,8 @@ const jetzt=new Date(),heute=[jetzt.getFullYear(),String(jetzt.getMonth()+1).pad
 // Reiter Stand
 const zahl=k=>typeof STAND[k]==="number";
 $("intro").textContent=heute<"2027-01-01"?"Am 1. Januar 2027 geht es los. Dann siehst du hier, wie weit wir schon sind.":zahl("erstbesucher")||zahl("kleingruppen")?"So weit sind wir auf dem Weg zu unseren Jahreszielen.":"Die ersten Zahlen folgen bald.";
-$("goals").innerHTML=ZIELE.map(([t,k,m])=>{const z=m[2][1],v=STAND[k],da=zahl(k),n=m.find(e=>!da||v<e[1]);
-return `<div class="goal"><h2>${da?t:t.replace("seit Januar","2027")}</h2><div class="num"><b>${da?v:z}</b><span>${da?"von "+z:"ist unser Ziel"}</span></div><div class="track">${da?`<i style="--w:${Math.min(100,v/z*100)}%"></i>`:""}${m.slice(0,2).map(e=>`<u style="--p:${e[1]/z*100}%"></u>`).join("")}</div><div class="marks">${m.map(e=>`<span style="--p:${e[1]/z*100}%"><b>${e[1]}</b>${e[0]}</span>`).join("")}</div>${da?`<p>${n?`Noch ${n[1]-v} bis zur nächsten Etappe.`:"Jahresziel erreicht!"}</p>`:""}</div>`}).join("");
+$("goals").innerHTML=ZIELE.map(([t,k,m,knopf])=>{const z=m[2][1],v=STAND[k],da=zahl(k),n=m.find(e=>!da||v<e[1]);
+return `<div class="goal"><h2>${da?t:t.replace("seit Januar","2027")}</h2><div class="num"><b>${da?v:z}</b><span>${da?"von "+z:"ist unser Ziel"}</span></div><div class="track">${da?`<i style="--w:${Math.min(100,v/z*100)}%"></i>`:""}${m.slice(0,2).map(e=>`<u style="--p:${e[1]/z*100}%"></u>`).join("")}</div><div class="marks">${m.map(e=>`<span style="--p:${e[1]/z*100}%"><b>${e[1]}</b>${e[0]}</span>`).join("")}</div>${da?`<p>${n?`Noch ${n[1]-v} bis zur nächsten Etappe.`:"Jahresziel erreicht!"}</p>`:""}${knopf}</div>`}).join("");
 const mehr=[["dinnerGaeste","Gäste beim Welcome Dinner"],["team","Menschen im Team"]].filter(([k])=>zahl(k)).map(([k,t])=>`${t}: ${STAND[k]}`);
 if(STAND.datum)mehr.push("Stand: "+STAND.datum.split("-").reverse().map(Number).join("."));
 $("upd").textContent=mehr.join(" · ");
