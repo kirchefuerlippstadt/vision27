@@ -168,7 +168,7 @@ dt{font-size:14px;hyphens:auto;overflow-wrap:anywhere;color:var(--soft)}dd{margi
 .sheet small{font-size:14px;color:var(--soft)}
 
 footer{padding:14px 0 calc(132px + var(--sb))}
-footer .in{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}footer a{font-size:14px;min-height:44px;display:flex;align-items:center;color:var(--soft);text-underline-offset:4px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}footer span{display:flex;gap:22px}footer a{font-size:14px;min-height:44px;display:flex;align-items:center;color:var(--soft);text-underline-offset:4px}
 
 /* Leiste unten: Form und Kreis zeichnet das Skript */
 #nav{position:fixed;z-index:9;left:0;right:0;bottom:0;margin:0 auto;height:calc(108px + var(--sb));pointer-events:none}
@@ -260,7 +260,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 </section>
 </main>
 
-<footer><div class="in"><a href="https://kirchefuerlippstadt.de" target="_blank" rel="noopener">Webseite</a><a href="https://instagram.com/kirchefuerlippstadt" target="_blank" rel="noopener">Instagram</a><a href="https://steps.kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a></div></footer>
+<footer><div class="in"><span><a href="https://kirchefuerlippstadt.de" target="_blank" rel="noopener">Webseite</a><a href="https://instagram.com/kirchefuerlippstadt" target="_blank" rel="noopener">Instagram</a></span><span><a href="https://steps.kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://steps.kirchefuerlippstadt.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></span></div></footer>
 
 <nav id="nav" aria-label="Hauptnavigation"><i class="sch"></i><i class="sch" id="ballsch"></i><svg aria-hidden="true"><g fill="var(--leiste)" stroke="var(--rand)"><path id="shape"/><circle id="ball" r="30"/></g></svg>
 <ul><li><a href="#vision"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v10h12V10M10 20v-6h4v6"/></svg><span>Vision</span></a></li>
