@@ -22,9 +22,9 @@
 @font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--az:#171717;--cr:#F9F7F6;--g:#3F4F44;--dg:#2C3930;--tan:#BA8B68;--br:#8D5637;
---ka:var(--br);--kt:var(--cr);--kg:var(--cr);--kz:var(--cr);--ko:var(--dg);--spur:var(--dg);--fuell:var(--cr);--strich:var(--tan);--spur2:var(--g);--tri:var(--tan);--db:var(--tan);--dbt:var(--az);--dbh:var(--cr);--nr:var(--az);--hb:var(--tan);--zt:var(--tan);--bg:#2C3930;--ink:var(--cr);--ac:var(--cr);--btn:var(--cr);--btnt:var(--dg);--btnh:var(--tan);--hov:var(--g);--wall:var(--cr);--wt:var(--dg);--door:var(--dg);--leiste:var(--g);--rand:rgba(249,247,246,.16);--an:var(--cr);--aus:var(--cr);--sch:rgba(23,23,23,.3);--soft:var(--cr);--line:rgba(249,247,246,.2);
+--ka:var(--br);--kt:var(--cr);--kg:var(--cr);--kz:var(--cr);--ko:var(--dg);--ki:var(--cr);--spur:var(--dg);--fuell:var(--cr);--strich:var(--tan);--spur2:var(--g);--tri:var(--tan);--db:var(--tan);--dbt:var(--az);--dbh:var(--cr);--nr:var(--az);--hb:var(--tan);--zt:var(--tan);--bg:#2C3930;--ink:var(--cr);--ac:var(--cr);--btn:var(--cr);--btnt:var(--dg);--btnh:var(--tan);--hov:var(--g);--wall:var(--cr);--wt:var(--dg);--door:var(--dg);--leiste:var(--g);--rand:rgba(249,247,246,.16);--an:var(--cr);--aus:var(--cr);--sch:rgba(23,23,23,.3);--soft:var(--cr);--line:rgba(249,247,246,.2);
 --ease:cubic-bezier(.3,.8,.3,1);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
-:root[data-theme=light]{color-scheme:light;--ka:var(--tan);--kt:var(--az);--kg:var(--az);--kz:var(--dg);--ko:var(--br);--spur:var(--cr);--fuell:var(--br);--strich:var(--dg);--spur2:var(--tan);--tri:var(--g);--db:var(--dg);--dbt:var(--cr);--dbh:var(--g);--nr:var(--cr);--hb:var(--br);--zt:var(--g);--bg:#F9F7F6;--ink:var(--az);--ac:var(--br);--btn:var(--dg);--btnt:var(--cr);--btnh:var(--g);--hov:var(--tan);--wall:var(--g);--wt:var(--cr);--door:var(--cr);--leiste:var(--cr);--rand:rgba(63,79,68,.14);--an:var(--br);--aus:var(--g);--sch:rgba(44,57,48,.2);--soft:var(--g);--line:rgba(63,79,68,.28)}
+:root[data-theme=light]{color-scheme:light;--ka:var(--br);--kt:var(--cr);--kg:var(--cr);--kz:var(--cr);--ko:var(--tan);--ki:var(--dg);--spur:var(--cr);--fuell:var(--tan);--strich:var(--dg);--spur2:var(--tan);--tri:var(--g);--db:var(--dg);--dbt:var(--cr);--dbh:var(--g);--nr:var(--cr);--hb:var(--br);--zt:var(--g);--bg:#F9F7F6;--ink:var(--az);--ac:var(--br);--btn:var(--dg);--btnt:var(--cr);--btnh:var(--g);--hov:var(--tan);--wall:var(--g);--wt:var(--cr);--door:var(--cr);--leiste:var(--cr);--rand:rgba(63,79,68,.14);--an:var(--br);--aus:var(--g);--sch:rgba(44,57,48,.2);--soft:var(--g);--line:rgba(63,79,68,.28)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -138,7 +138,7 @@ h1{font-size:clamp(38px,6vw,60px)}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .way{background:var(--ka);color:var(--kt);border:0;border-radius:22px;padding:22px 20px;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:center;text-align:left;text-decoration:none;cursor:pointer;transition:transform .42s var(--ease);width:100%}
 .breit{grid-column:1/-1}.way:hover{transform:translateY(-3px)}
-.way .o{width:56px;height:56px;border-radius:50%;background:var(--ko);display:grid;place-items:center;color:var(--cr)}.way .o svg{width:30px;height:30px}
+.way .o{width:56px;height:56px;border-radius:50%;background:var(--ko);display:grid;place-items:center;color:var(--ki)}.way .o svg{width:30px;height:30px}
 .way b{display:block;font:700 22px/1.2 "Playfair Display",Georgia,serif}.way span span{display:block;margin-top:4px;font-size:15px;line-height:1.45}
 .way>svg{width:20px;height:20px}
 
