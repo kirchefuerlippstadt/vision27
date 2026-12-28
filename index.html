@@ -66,7 +66,7 @@ h1{font-size:clamp(38px,6vw,60px)}
 #t-vision{padding-bottom:0}
 /* Gleiche Spalte wie Verse und Aufklapper: Titel links bündig, Haus rechts bündig */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:24px 40px;align-items:center;max-width:calc(760px + 2*max(20px,var(--sl),var(--sr)))}
-.say h1{font-size:clamp(44px,11.5vw,92px);line-height:1;margin-left:-.03em}
+.say h1{font-size:clamp(44px,11.5vw,72px);line-height:1;margin-left:-.03em}
 .house{display:block;width:100%;height:auto;overflow:visible;margin:0 auto}
 .house text{font-family:"Playfair Display",Georgia,serif;font-weight:700}
 #tuer{transform-origin:286px 420px}.house a{cursor:pointer}.house a>g{transition:transform .42s var(--ease)}.house a:hover>g{transform:translateY(-5px)}
@@ -190,6 +190,14 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px}footer 
 </style>
 <script>{const R=document.documentElement;let t=null;try{t=localStorage.getItem("kfl-theme")}catch(e){}
 if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-scheme: light)").matches)R.dataset.theme="light";}</script>
+<style id="titelschrift">/* Titel als Bild in Hatton Semibold (Canva), Farbe kommt aus der Seite */
+.ht{display:inline-block;vertical-align:top;max-width:100%;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;background:currentColor;-webkit-mask:var(--t) 0 0/100% 100% no-repeat;mask:var(--t) 0 0/100% 100% no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+.hs{word-spacing:.12em}
+.ht-raum{--t:url(titel/raum.png);width:2.929em;aspect-ratio:3.254/1.237}
+.ht-fuer-jesus{--t:url(titel/fuer-jesus.png);width:5.079em;aspect-ratio:5.643/1.237}
+.ht-wo-wir-stehen{--t:url(titel/wo-wir-stehen.png);width:8.590em;aspect-ratio:9.545/1.237}
+.ht-mach-mit{--t:url(titel/mach-mit.png);width:5.243em;aspect-ratio:5.826/1.237}
+</style>
 </head>
 <body data-tab="vision">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -210,7 +218,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <main>
 <section class="tab" id="t-vision" aria-labelledby="h-v">
   <div class="in stage">
-    <div class="say"><h1 id="h-v">Raum für Jesus</h1></div>
+    <div class="say"><h1 id="h-v"><span class="ht ht-raum">Raum</span><span class="hs"> </span><span class="ht ht-fuer-jesus">für Jesus</span></h1></div>
     <svg class="house" viewBox="90 14 460 480" role="group" aria-label="Haus der Vision">
       <g stroke-width="12" stroke-linejoin="round">
       <a href="#vision" data-row="1" aria-label="Dach: unsere Ziele"><g><path d="M320 196H96L320 22l224 174z" fill="#8D5637" stroke="#8D5637"/><text x="320" y="166" font-size="35" text-anchor="middle" fill="#F9F7F6" stroke="none">Unsere Ziele</text></g></a>
@@ -243,13 +251,13 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 </section>
 
 <section class="tab in" id="t-stand" aria-labelledby="h-s" hidden>
-  <div class="head"><h1 id="h-s">Wo wir stehen</h1><p id="intro"></p></div>
+  <div class="head"><h1 id="h-s"><span class="ht ht-wo-wir-stehen">Wo wir stehen</span></h1><p id="intro"></p></div>
   <div class="goals" id="goals"></div><p class="upd" id="upd"></p>
   <div class="plan"><h2>Unser Jahr</h2><div class="jahr"><figure><svg class="ring" id="ring" viewBox="0 0 260 260" role="img"></svg><figcaption><i></i>Hier stehen wir heute</figcaption></figure><ol class="zeiten" id="zeiten"></ol></div></div>
 </section>
 
 <section class="tab in" id="t-mitmachen" aria-labelledby="h-m" hidden>
-  <div class="head"><h1 id="h-m">Mach mit</h1><p>Dein Beitrag zur Vision 2027</p></div>
+  <div class="head"><h1 id="h-m"><span class="ht ht-mach-mit">Mach mit</span></h1><p>Dein Beitrag zur Vision 2027</p></div>
   <div class="ways">
     <button class="way breit" type="button" data-dlg="einladen"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i7"/></svg></span><span><b>Jemanden einladen</b><span>Jeden Monat 2–3 Personen</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
     <a class="way" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i3"/></svg></span><span><b>Kleingruppe finden</b><span>Gemeinschaft in deiner Nähe</span></span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>
