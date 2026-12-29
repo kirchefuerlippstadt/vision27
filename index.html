@@ -215,7 +215,6 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <symbol id="i6" viewBox="0 0 32 32"><path d="M16 4c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-7 1-11z"/></symbol>
 <symbol id="i7" viewBox="0 0 32 32"><circle cx="13" cy="10" r="4"/><path d="M5 26v-2a8 8 0 0 1 16 0v2M25 9v8M21 13h8"/></symbol>
 <symbol id="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-<symbol id="raus" viewBox="0 0 24 24"><path d="M7 17 17 7M8.500 7H17v8.500"/></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
 </svg>
 
@@ -270,15 +269,15 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
   <div class="head"><h1 id="h-m"><span class="ht ht-mach-mit">Mach mit</span></h1><p>Dein Beitrag zur Vision 2027</p></div>
   <div class="ways">
     <button class="way breit" type="button" data-dlg="einladen"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i7"/></svg></span><span><b>Jemanden einladen</b><span>Jeden Monat 2–3 Personen</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
-    <a class="way" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i3"/></svg></span><span><b>Kleingruppe finden</b><span>Gemeinschaft in deiner Nähe</span></span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>
-    <a class="way" href="https://teams.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i4"/></svg></span><span><b>Im Team mithelfen</b><span>Café, Technik, Welcome und mehr</span></span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>
+    <a class="way" href="https://groups.kirchefuerlippstadt.de"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i3"/></svg></span><span><b>Kleingruppe finden</b><span>Gemeinschaft in deiner Nähe</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
+    <a class="way" href="https://teams.kirchefuerlippstadt.de"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i4"/></svg></span><span><b>Im Team mithelfen</b><span>Café, Technik, Welcome und mehr</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>
     <button class="way" type="button" data-dlg="beten"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i6"/></svg></span><span><b>Mitbeten</b><span>Im Alltag und vor dem Gottesdienst</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
     <button class="way" type="button" data-dlg="spenden"><span class="o"><svg class="ic" aria-hidden="true"><use href="#i5"/></svg></span><span><b>Spenden</b><span>Überweisung, QR-Code oder PayPal</span></span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>
   </div>
 </section>
 </main>
 
-<footer><div class="in"><span><a href="https://kirchefuerlippstadt.de" target="_blank" rel="noopener">Webseite</a><a href="https://instagram.com/kirchefuerlippstadt" target="_blank" rel="noopener">Instagram</a></span><span><a href="https://kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://kirchefuerlippstadt.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></span></div></footer>
+<footer><div class="in"><span><a href="https://kirchefuerlippstadt.de">Webseite</a><a href="https://instagram.com/kirchefuerlippstadt" target="_blank" rel="noopener">Instagram</a></span><span><a href="https://kirchefuerlippstadt.de/impressum/">Impressum</a><a href="https://kirchefuerlippstadt.de/datenschutz/">Datenschutz</a></span></div></footer>
 
 <nav id="nav" aria-label="Hauptnavigation"><i class="sch"></i><i class="sch" id="ballsch"></i><svg aria-hidden="true"><g fill="var(--leiste)" stroke="var(--rand)"><path id="shape"/><circle id="ball" r="30"/></g></svg>
 <ul><li><a href="#vision"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v10h12V10M10 20v-6h4v6"/></svg><span>Vision</span></a></li>
@@ -320,7 +319,7 @@ new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:t
 // null = noch keine Zahl. datum = Tag der letzten Zählung, z. B. "2027-02-28"
 const STAND={datum:"",erstbesucher:null,kleingruppen:null,dinnerGaeste:null,team:null};
 // ───────────────────────────────────────────────────
-const ZIELE=[["Erstbesucher seit Januar","erstbesucher",[["Apr",65],["Aug",120],["Dez",200]],`<button class="tu" type="button" data-dlg="einladen"><span><span>Bring dich ein</span>Jemanden einladen</span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>`],["Personen in Kleingruppen","kleingruppen",[["Apr",50],["Aug",70],["Dez",100]],`<a class="tu" href="https://groups.kirchefuerlippstadt.de" target="_blank" rel="noopener"><span><span>Bring dich ein</span>Kleingruppe finden</span><svg class="ic" role="img" aria-label="öffnet in neuem Tab"><use href="#raus"/></svg></a>`]];
+const ZIELE=[["Erstbesucher seit Januar","erstbesucher",[["Apr",65],["Aug",120],["Dez",200]],`<button class="tu" type="button" data-dlg="einladen"><span><span>Bring dich ein</span>Jemanden einladen</span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></button>`],["Personen in Kleingruppen","kleingruppen",[["Apr",50],["Aug",70],["Dez",100]],`<a class="tu" href="https://groups.kirchefuerlippstadt.de"><span><span>Bring dich ein</span>Kleingruppe finden</span><svg class="ic" aria-hidden="true"><use href="#go"/></svg></a>`]];
 // Beginn, Ende, Zeitraum, Titel, kurz für die Kreismitte
 const JAHR=[["2027-01-11","2027-01-31","11. bis 31. Januar","21 Tage Gebet und Fasten","Gebet und Fasten"],
 ["2027-02-01","2027-04-30","Februar bis April","1. Trimester","1. Trimester"],
