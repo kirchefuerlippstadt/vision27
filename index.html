@@ -252,6 +252,10 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
       <li><b>3</b><p><strong>Menschen, täglich</strong><span>Unser Kernteam betet jeden Tag für drei Menschen, die Jesus noch nicht kennen.</span></p></li>
       <li><b>20</b><p><strong>Minuten, jede Woche</strong><span>So lange beten wir mindestens gemeinsam vor dem Gottesdienst.</span></p></li>
       <li><b>21</b><p><strong>Tage Gebet und Fasten</strong><span>So starten wir ins Jahr, vom 11. bis 31. Januar.</span></p></li></ul></div></div></div>
+    <div class="row"><h2><button type="button"><span>Unsere Predigten<small>Apostelgeschichte in einem Jahr</small></span></button></h2><div class="fold"><div><div class="txt">
+      <p>Passend zu unserer Vision gehen wir in den Predigten in einem Jahr thematisch durch die Apostelgeschichte.</p>
+      <p>Dabei sehen wir, wie die ersten Christen Raum für Jesus gemacht haben, nachdem er nicht mehr physisch bei seinen Jüngern&nbsp;war.</p>
+      <p>Wir wollen daraus lernen, wie Kirche im Ursprung gelebt wurde und wie wir das auf heute übertragen können.</p></div></div></div></div>
     <p class="next"><a class="btn" href="#mitmachen">So kannst du mitmachen</a></p>
   </div></div></div>
 </section>
@@ -305,7 +309,7 @@ https://besuch.kirchefuerlippstadt.de</p><button class="cp" type="button" aria-l
   <small>Für eine Spendenbescheinigung gib bitte zusätzlich Name und Adresse im Verwendungszweck an. Fragen? <a href="mailto:email@kirchefuerlippstadt.de">email@kirchefuerlippstadt.de</a></small></div></dialog>
 
 <script>/* Untertitel als Wortbilder in Glock Grotesk Medium (Canva). Fehlt ein Wort im Bild, bleibt der ganze Text in Poppins. */
-{const W={"Erstbesucher":[0,0,632],"Kleingruppen":[636,0,628],"Kleingruppe":[0,116,572],"mittragen":[576,116,490],"Jemanden":[0,232,471],"mithelfen":[475,232,462],"jemanden":[0,348,460],"Personen":[464,348,438],"Mitbeten":[906,348,425],"einladen":[0,464,413],"Spenden":[417,464,406],"Unsere":[827,464,334],"finden":[0,580,313],"Januar":[317,580,311],"Vision":[632,580,307],"Gebet":[943,580,283],"Unser":[0,696,280],"Team":[284,696,258],"2027":[546,696,248],"Ziele":[798,696,243],"Weg":[1045,696,226],"Lade":[0,812,223],"Bete":[227,812,203],"Jahr":[434,812,200],"seit":[638,812,183],"mit":[825,812,175],"ein":[1004,812,155],"Im":[1163,812,140],"in":[0,928,100]},S=".row button>span,.plan h2,.way b,.sheet h2,.goal h2",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
+{const W={"Erstbesucher":[0,0,632],"Kleingruppen":[636,0,628],"Kleingruppe":[0,116,572],"mittragen":[576,116,490],"Jemanden":[0,232,471],"mithelfen":[475,232,462],"jemanden":[0,348,460],"Personen":[464,348,438],"Mitbeten":[906,348,425],"einladen":[0,464,413],"Spenden":[417,464,406],"Unsere":[827,464,334],"finden":[0,580,313],"Januar":[317,580,311],"Vision":[632,580,307],"Gebet":[943,580,283],"Unser":[0,696,280],"Team":[284,696,258],"2027":[546,696,248],"Ziele":[798,696,243],"Weg":[1045,696,226],"Lade":[0,812,223],"Bete":[227,812,203],"Jahr":[434,812,200],"seit":[638,812,183],"mit":[825,812,175],"ein":[1004,812,155],"Im":[1163,812,140],"in":[0,928,100],"Predigten":[104,928,478]},S=".row button>span,.plan h2,.way b,.sheet h2,.goal h2",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
 const eins=e=>{const n=[...e.childNodes].filter(k=>k.nodeType===3&&/\S/.test(k.data));if(!n.length||!n.every(k=>teile(k.data).every(ok)))return;
 n.filter(k=>teile(k.data).some(t=>t in W)).forEach(k=>{const f=document.createDocumentFragment();teile(k.data).forEach(t=>{const w=W[t];if(!w)return f.append(t);const s=document.createElement("wort-bild");s.className="us";s.textContent=t;s.style.cssText="--x:"+w[0]+";--y:"+w[1]+";--w:"+w[2];f.append(s)});k.replaceWith(f)})};
 window.untertitel=()=>document.querySelectorAll(S).forEach(eins);untertitel();
